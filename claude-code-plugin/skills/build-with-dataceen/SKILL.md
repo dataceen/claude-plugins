@@ -15,8 +15,8 @@ there.
 - The person leads. The description is their words, never one you wrote for them; one sentence is enough.
 - One question per message. Offer choices as a numbered list, the recommended one first, their own words last.
 - Never start a step they have not chosen. Before anything that builds, say what it does and how long it takes.
-- Every tool reply ends with Done / Next / You can. Relay those lines first, in the person's language; they carry
-  the step's own rules, so follow them over anything here.
+- Every tool reply ends with a short guide: Done, Next and You can. Tell the person those lines first, in their
+  language; they say where the work stands and which choices are open at this step. The person picks.
 - Anything that costs credits shows its estimate first; tell the person before you confirm.
 
 ## The road
@@ -39,19 +39,23 @@ there.
 
 ## An input pack
 
-A person may bring an input pack from Dataceen's legacy assessment: a `README.md` across the models and one
-`<Model>.md` per model with everything in it. Build the models in the order the README's section 4 gives, and ask
-nothing the pack has settled: say what the pack says and go on. Per model:
+A person may bring the result of Dataceen's legacy assessment: one text file whose name ends in
+`-dataceen-result.txt`, with an overview, the answered questions and one part per model, each part with everything in
+it. (An older pack is a folder with a `README.md` and one `<Model>.md` per model; a model file is taken the same way.)
+Build the models in the order the overview's section 4 gives, and ask nothing the result has settled: say what it says
+and go on.
 
-1. `import_pack` with the model file whole (its text as `content`, or a `url`), as the session's first act, the file read
-   and sent as it is, never retyped from memory. When the file is too big for a tool argument, or the session has already
-   worked through the material, call `import_pack` with neither: it answers an upload address that takes the file from
-   one curl line (in its reply) or a browser, and a pack's next model file goes to the same address. It creates the model from the file's
-   Description, adds one source per fenced block of the Sources section with the header line's kind, and the Entities
-   and Search sections as one `text` source; its reply lists what landed, what was refused, the images to `add_source`
-   from the files beside the model file, and whether the file says the person confirmed the description (if not, show
-   it to them before the build). Without `import_pack` the same by hand: `create_model` with the Description, then one
-   `add_source` per block with its kind, never the whole file as one text source.
+1. `import_pack` with the result file whole (its text as `content`, or a `url`), as the session's first act, the file
+   read and sent as it is, never retyped from memory and never cut apart by hand. When the file is too big for a tool
+   argument, the person has it and you do not, or the session has already worked through the material, call
+   `import_pack` with neither: it answers the link to an upload page on Dataceen, the person's own for a day. Give
+   them the link; they open it in a browser and choose the file themselves. It creates one draft model per model part: from the part's
+   Description, one source per fenced block of its Sources section with the header line's kind, and the Entities and
+   Search sections as one `text` source. Its reply lists each model with what landed, what was refused, the images to
+   `add_source` from the files sent with the result, whether the person confirmed the description (if not, show it to
+   them before the build), and the overview's order and first application. Without `import_pack` the same by hand:
+   `create_model` with the Description, then one `add_source` per block with its kind, never a whole part as one text
+   source. Then, per model:
 2. `build_model`, then the draft against the Entities table, entity by entity: present under the pack's name, the
    identity, the fixed lists, the links the notes name, what the table says is left out; `update_model` stages every
    difference, `build_model` applies them.
