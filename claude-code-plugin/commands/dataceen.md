@@ -14,5 +14,5 @@ How to work with me: one question at a time, every choice as a numbered list wit
 3. `get_model`: show me the entities and relationships in plain words and the `graph_url` picture, then ask what to change. Take each change with `add_source` and `build_model` again, as many rounds as I want. A pair of relationships both ways is by design, not a finding.
 4. When I say the draft is right, `create_system` (it asks the domain once). As a guest, it gives me the link to sign up and keep the model; the session goes on after that.
 5. Ask me one question about the example data (setting, language, size), then `generate_example_data` with my answer.
-6. Ask which consumer the first scope is for (an application, a role, an agent), then `update_scope` with only what that consumer needs, and `publish`. Give me the `claude mcp add` line from the reply, so I can ask the scope's own server a question here.
+6. Ask which consumer the first scope is for (an application, a role, an agent), then `update_scope` with only what that consumer needs, and `publish`. Tell me what the reply says is running.
 7. If I want an application: `build_application` asks the brief's three questions first; I answer or say "start". Then `get_application` for the address, and `share_repository` with my GitHub username when I want the code.
